@@ -22,7 +22,8 @@ MOD_SRC = os.path.join(CONTENT, "mods", "openbf2")
 SHADER_FIX = os.path.join(CONTENT, "downloads", "Shaders_Client_Fix.zip")
 
 # Folders written as whole archives (mounted by ClientArchives.con / ServerArchives.con)
-ARCHIVE_DIRS = ["armorbuff_objects", "armorbuff_common", "armorbuff_menu", "aircraftdamage_objects", "ccip_menu_server"]
+ARCHIVE_DIRS = ["armorbuff_objects", "armorbuff_common", "armorbuff_menu", "aircraftdamage_objects", "ccip_menu_server",
+                "aps_objects", "aps_menu", "aps_common"]
 # Folders whose files are added to an existing archive of the mod
 PATCH_DIRS = {"Menu_client": "Menu_client.zip"}
 

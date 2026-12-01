@@ -1,0 +1,25 @@
+rem [OpenBF2 APS] the crew's active protection sounds (Menu/HudAps.cpp, tools/aps/build_aps.py)
+
+Sound.addSound HUD_APS_Track
+ObjectTemplate.soundFilename Common/Sound/Hud/heatseeker_lock_warning.wav
+ObjectTemplate.loopCount 0
+ObjectTemplate.is3dSound 0
+ObjectTemplate.volume 0.7
+ObjectTemplate.pan 0.5
+ObjectTemplate.reverbLevel 0.1
+
+Sound.addSound HUD_APS_Fire
+ObjectTemplate.soundFilename Common/Sound/Hud/aps_fire.wav
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 0
+ObjectTemplate.volume 1
+ObjectTemplate.pan 0.5
+ObjectTemplate.reverbLevel 0.1
+
+Sound.addSound HUD_APS_Ready
+ObjectTemplate.soundFilename objects/weapons/armament/missiles/smokeflare/sounds/smoke_reload.wav
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 0
+ObjectTemplate.volume 1
+ObjectTemplate.pan 0.5
+ObjectTemplate.reverbLevel 0.1

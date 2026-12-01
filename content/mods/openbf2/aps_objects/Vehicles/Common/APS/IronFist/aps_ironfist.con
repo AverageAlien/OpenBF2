@@ -1,0 +1,4 @@
+rem [OpenBF2 APS] Iron Fist module mesh (aps tools: model/ironfist.blend, regen_from_g0l0.py)
+GeometryTemplate.create BundledMesh aps_ironfist
+GeometryTemplate.compressVertexData 1
+GeometryTemplate.maxTextureRepeat 16

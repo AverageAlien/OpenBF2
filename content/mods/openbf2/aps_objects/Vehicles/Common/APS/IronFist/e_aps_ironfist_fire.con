@@ -1,0 +1,41 @@
+rem [OpenBF2 APS] Iron Fist module fire effect (tools/aps/build_aps.py); the engine starts it at
+rem the module, its +Z towards the destroyed round
+ObjectTemplate.create EffectBundle e_aps_ironfist_fire
+ObjectTemplate.floaterMod 0
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.addTemplate S_e_aps_ironfist_fire
+ObjectTemplate.addTemplate em_muzz_rocketpod_smokepuff
+ObjectTemplate.setPosition 0/0/0.522287
+ObjectTemplate.setRotation 180/0/0
+ObjectTemplate.addTemplate em_muzz_rocketpod_bigGlow
+ObjectTemplate.setPosition 0/0/0
+ObjectTemplate.setRotation 180/0/0
+ObjectTemplate.addTemplate em_muzz_rocketpod_hotspot
+ObjectTemplate.setPosition 0/0/0.06104
+ObjectTemplate.setRotation 180/0/0
+ObjectTemplate.addTemplate em_muzz_rocketpod_lightsource
+ObjectTemplate.setPosition 0/0/0.42
+ObjectTemplate.setRotation 180/0/0
+ObjectTemplate.addTemplate em_muzz_rocketPod_glow
+ObjectTemplate.setPosition 0/0/0.125
+ObjectTemplate.setRotation 180/0/0
+ObjectTemplate.addTemplate em_muzz_rocketpod_flames
+ObjectTemplate.setPosition 0/0/0.13148
+ObjectTemplate.setRotation 180/0/0
+ObjectTemplate.setStartOnEffects 0
+ObjectTemplate.setStopOnEffects 0
+ObjectTemplate.timeToLive CRD_NONE/2/0/0
+ObjectTemplate.randomAgeFactor CRD_NONE/1/0/0
+ObjectTemplate.startAtCreation 0
+ObjectTemplate.speedFromPhysics 0
+
+ObjectTemplate.create Sound S_e_aps_ironfist_fire
+ObjectTemplate.soundFilename "common/sound/hud/aps_fire.wav"
+ObjectTemplate.loopCount 1
+ObjectTemplate.is3dSound 1
+ObjectTemplate.stopType 1
+ObjectTemplate.volume 1
+ObjectTemplate.pitch 1
+ObjectTemplate.reverbLevel 1
+ObjectTemplate.minDistance 10
+ObjectTemplate.halfVolumeDistance 30

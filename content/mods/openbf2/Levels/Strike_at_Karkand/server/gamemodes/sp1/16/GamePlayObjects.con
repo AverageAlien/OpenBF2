@@ -1,0 +1,893 @@
+rem ********** Object Spawner **********
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_hotel_SMG]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_hotel_SMG
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_hotel_SMG
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 MEC_BIPOD
+ObjectTemplate.setObjectTemplate 2 US_BIPOD
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_market_ATS]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_market_ATS
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_market_ATS
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 ATS_HJ8
+ObjectTemplate.setObjectTemplate 2 ATS_TOW
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_market_HeavyTank]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_market_HeavyTank
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_market_HeavyTank
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 rutnk_t90_aps
+ObjectTemplate.setObjectTemplate 2 ustnk_m1a2_aps
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_market_ART]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_market_ART
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_market_ART
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 ARS_D30
+ObjectTemplate.minSpawnDelay 360
+ObjectTemplate.maxSpawnDelay 360
+ObjectTemplate.teamOnVehicle 1
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_market_ART_0]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_market_ART_0
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_market_ART_0
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 ARS_D30
+ObjectTemplate.minSpawnDelay 360
+ObjectTemplate.maxSpawnDelay 360
+ObjectTemplate.teamOnVehicle 1
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_market_HeavyJeep]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_market_HeavyJeep
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_market_HeavyJeep
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 JEP_VODNIK
+ObjectTemplate.setObjectTemplate 2 USJEP_HMMWV
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_market_UAV]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_market_UAV
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_market_UAV
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 aircontroltower_mec
+ObjectTemplate.minSpawnDelay 360
+ObjectTemplate.maxSpawnDelay 360
+ObjectTemplate.teamOnVehicle 1
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_market_Radar]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_market_Radar
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_market_Radar
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 mobileradar_mech_dest
+ObjectTemplate.minSpawnDelay 360
+ObjectTemplate.maxSpawnDelay 360
+ObjectTemplate.teamOnVehicle 1
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_market_SMG]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_market_SMG
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_market_SMG
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 MEC_BIPOD
+ObjectTemplate.setObjectTemplate 2 US_BIPOD
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_gasstation_APC]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_gasstation_APC
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_gasstation_APC
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 APC_BTR90
+ObjectTemplate.setObjectTemplate 2 USAPC_LAV25
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_gasstation_Jeep]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_gasstation_Jeep
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_gasstation_Jeep
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 JEP_VODNIK
+ObjectTemplate.setObjectTemplate 2 USJEP_HMMWV
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_gasstation_HeavyTank]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_gasstation_HeavyTank
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_gasstation_HeavyTank
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 rutnk_t90_aps
+ObjectTemplate.setObjectTemplate 2 ustnk_m1a2_aps
+ObjectTemplate.minSpawnDelay 20
+ObjectTemplate.maxSpawnDelay 50
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_gasstation_ART]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_gasstation_ART
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_gasstation_ART
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 2 USART_LW155
+ObjectTemplate.minSpawnDelay 360
+ObjectTemplate.maxSpawnDelay 360
+ObjectTemplate.teamOnVehicle 1
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_gasstation_ART_0]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_gasstation_ART_0
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_gasstation_ART_0
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 2 USART_LW155
+ObjectTemplate.minSpawnDelay 360
+ObjectTemplate.maxSpawnDelay 360
+ObjectTemplate.teamOnVehicle 1
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_gasstation_UAV]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_gasstation_UAV
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_gasstation_UAV
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 2 aircontroltower
+ObjectTemplate.minSpawnDelay 360
+ObjectTemplate.maxSpawnDelay 360
+ObjectTemplate.teamOnVehicle 1
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_gasstation_Radar]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_gasstation_Radar
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_gasstation_Radar
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 2 mobileradar_us_dest
+ObjectTemplate.minSpawnDelay 360
+ObjectTemplate.maxSpawnDelay 360
+ObjectTemplate.teamOnVehicle 1
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_gasstation_SMG]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_gasstation_SMG
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_gasstation_SMG
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 MEC_BIPOD
+ObjectTemplate.setObjectTemplate 2 US_BIPOD
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_gasstation_SMG_0]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_gasstation_SMG_0
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_gasstation_SMG_0
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 MEC_BIPOD
+ObjectTemplate.setObjectTemplate 2 US_BIPOD
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_gasstation_SMG_1]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_gasstation_SMG_1
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_gasstation_SMG_1
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 MEC_BIPOD
+ObjectTemplate.setObjectTemplate 2 US_BIPOD
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_gasstation_ATS]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_gasstation_ATS
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_gasstation_ATS
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 ATS_HJ8
+ObjectTemplate.setObjectTemplate 2 ATS_TOW
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_square_ATS]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_square_ATS
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_square_ATS
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 ATS_HJ8
+ObjectTemplate.setObjectTemplate 2 ATS_TOW
+
+rem [ObjectSpawnerTemplate: CPNAME_SK_SP16_square_SMG]
+ObjectTemplate.create ObjectSpawner CPNAME_SK_SP16_square_SMG
+ObjectTemplate.activeSafe ObjectSpawner CPNAME_SK_SP16_square_SMG
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 MEC_BIPOD
+ObjectTemplate.setObjectTemplate 2 US_BIPOD
+
+if v_arg1 == host
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_hotel_SMG]
+   Object.create CPNAME_SK_SP16_hotel_SMG
+   Object.absolutePosition -216.882/157.009/-6.902
+   Object.rotation 180.000/0.000/0.000
+   Object.setControlPointId 501
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_market_ATS]
+   Object.create CPNAME_SK_SP16_market_ATS
+   Object.absolutePosition -208.728/149.898/202.969
+   Object.rotation 180.000/0.000/0.000
+   Object.setControlPointId 502
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_market_HeavyTank]
+   Object.create CPNAME_SK_SP16_market_HeavyTank
+   Object.absolutePosition -184.549/149.799/211.010
+   Object.rotation -90.000/0.000/0.000
+   Object.setControlPointId 502
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_market_ART]
+   Object.create CPNAME_SK_SP16_market_ART
+   Object.absolutePosition -129.437/149.799/235.451
+   Object.rotation -161.834/0.000/0.000
+   Object.setControlPointId 502
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_market_ART_0]
+   Object.create CPNAME_SK_SP16_market_ART_0
+   Object.absolutePosition -129.546/149.799/209.431
+   Object.rotation -161.800/0.000/0.000
+   Object.setControlPointId 502
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_market_HeavyJeep]
+   Object.create CPNAME_SK_SP16_market_HeavyJeep
+   Object.absolutePosition -176.963/149.799/203.797
+   Object.rotation -90.000/0.000/0.000
+   Object.setControlPointId 502
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_market_UAV]
+   Object.create CPNAME_SK_SP16_market_UAV
+   Object.absolutePosition -152.088/149.899/184.464
+   Object.rotation -180.000/0.000/0.000
+   Object.setControlPointId 502
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_market_Radar]
+   Object.create CPNAME_SK_SP16_market_Radar
+   Object.absolutePosition -217.942/150.703/174.999
+   Object.rotation 0.000/0.000/0.000
+   Object.setControlPointId 502
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_market_SMG]
+   Object.create CPNAME_SK_SP16_market_SMG
+   Object.absolutePosition -204.427/151.007/216.790
+   Object.rotation -180.000/0.000/0.000
+   Object.setControlPointId 502
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_gasstation_APC]
+   Object.create CPNAME_SK_SP16_gasstation_APC
+   Object.absolutePosition -146.453/161.298/-268.604
+   Object.rotation 0.000/0.000/0.000
+   Object.setControlPointId 503
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_gasstation_Jeep]
+   Object.create CPNAME_SK_SP16_gasstation_Jeep
+   Object.absolutePosition -133.487/161.298/-291.850
+   Object.rotation -90.000/0.000/0.000
+   Object.setControlPointId 503
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_gasstation_HeavyTank]
+   Object.create CPNAME_SK_SP16_gasstation_HeavyTank
+   Object.absolutePosition -172.895/161.298/-309.128
+   Object.rotation 90.000/0.000/0.000
+   Object.setControlPointId 503
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_gasstation_ART]
+   Object.create CPNAME_SK_SP16_gasstation_ART
+   Object.absolutePosition -141.581/162.502/-122.090
+   Object.rotation 0.000/0.000/0.000
+   Object.setControlPointId 503
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_gasstation_ART_0]
+   Object.create CPNAME_SK_SP16_gasstation_ART_0
+   Object.absolutePosition -223.506/163.399/-146.543
+   Object.rotation 0.000/0.000/0.000
+   Object.setControlPointId 503
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_gasstation_UAV]
+   Object.create CPNAME_SK_SP16_gasstation_UAV
+   Object.absolutePosition -194.734/161.298/-279.504
+   Object.rotation -90.000/0.000/0.000
+   Object.setControlPointId 503
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_gasstation_Radar]
+   Object.create CPNAME_SK_SP16_gasstation_Radar
+   Object.absolutePosition -132.000/162.219/-318.000
+   Object.rotation 0.000/0.000/0.000
+   Object.setControlPointId 503
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_gasstation_SMG]
+   Object.create CPNAME_SK_SP16_gasstation_SMG
+   Object.absolutePosition -162.334/162.407/-258.094
+   Object.rotation 0.000/0.000/0.000
+   Object.setControlPointId 503
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_gasstation_SMG_0]
+   Object.create CPNAME_SK_SP16_gasstation_SMG_0
+   Object.absolutePosition -173.044/163.606/-103.639
+   Object.rotation 0.000/0.000/0.000
+   Object.setControlPointId 503
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_gasstation_SMG_1]
+   Object.create CPNAME_SK_SP16_gasstation_SMG_1
+   Object.absolutePosition -252.598/164.708/-122.725
+   Object.rotation 37.666/0.000/0.000
+   Object.setControlPointId 503
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_gasstation_ATS]
+   Object.create CPNAME_SK_SP16_gasstation_ATS
+   Object.absolutePosition -237.602/163.486/-128.617
+   Object.rotation 48.983/0.000/0.000
+   Object.setControlPointId 503
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_square_ATS]
+   Object.create CPNAME_SK_SP16_square_ATS
+   Object.absolutePosition -186.268/155.601/96.166
+   Object.rotation -155.300/0.000/0.000
+   Object.setControlPointId 504
+   Object.layer 6
+
+   rem [ObjectSpawner: CPNAME_SK_SP16_square_SMG]
+   Object.create CPNAME_SK_SP16_square_SMG
+   Object.absolutePosition -180.493/156.708/96.528
+   Object.rotation -173.300/0.000/0.000
+   Object.setControlPointId 504
+   Object.layer 6
+
+endIf
+
+rem ********** Spawn Points **********
+rem [SpawnPointTemplate: CPNAME_SK_SP16_hotel_1]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_hotel_1
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_hotel_1
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 501
+
+rem [SpawnPoint: CPNAME_SK_SP16_hotel_1]
+Object.create CPNAME_SK_SP16_hotel_1
+Object.absolutePosition -189.879/155.901/26.337
+Object.rotation -104.100/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_hotel_2]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_hotel_2
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_hotel_2
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 501
+ObjectTemplate.setOnlyForHuman 1
+
+rem [SpawnPoint: CPNAME_SK_SP16_hotel_2]
+Object.create CPNAME_SK_SP16_hotel_2
+Object.absolutePosition -189.502/155.962/0.607
+Object.rotation -90.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_hotel_3]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_hotel_3
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_hotel_3
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 501
+
+rem [SpawnPoint: CPNAME_SK_SP16_hotel_3]
+Object.create CPNAME_SK_SP16_hotel_3
+Object.absolutePosition -223.015/155.937/-3.188
+Object.rotation 90.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_hotel_4]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_hotel_4
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_hotel_4
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 501
+
+rem [SpawnPoint: CPNAME_SK_SP16_hotel_4]
+Object.create CPNAME_SK_SP16_hotel_4
+Object.absolutePosition -222.487/155.958/14.673
+Object.rotation 90.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_market_1]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_market_1
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_market_1
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 502
+
+rem [SpawnPoint: CPNAME_SK_SP16_market_1]
+Object.create CPNAME_SK_SP16_market_1
+Object.absolutePosition -218.125/149.899/164.839
+Object.rotation 90.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_market_2]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_market_2
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_market_2
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 502
+
+rem [SpawnPoint: CPNAME_SK_SP16_market_2]
+Object.create CPNAME_SK_SP16_market_2
+Object.absolutePosition -209.289/149.898/220.813
+Object.rotation 180.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_market_5]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_market_5
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_market_5
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 502
+
+rem [SpawnPoint: CPNAME_SK_SP16_market_5]
+Object.create CPNAME_SK_SP16_market_5
+Object.absolutePosition -215.321/149.898/203.458
+Object.rotation 90.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_market_4]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_market_4
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_market_4
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 502
+
+rem [SpawnPoint: CPNAME_SK_SP16_market_4]
+Object.create CPNAME_SK_SP16_market_4
+Object.absolutePosition -171.415/149.899/194.071
+Object.rotation 0.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_gasstation_1]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_gasstation_1
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_gasstation_1
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 503
+
+rem [SpawnPoint: CPNAME_SK_SP16_gasstation_1]
+Object.create CPNAME_SK_SP16_gasstation_1
+Object.absolutePosition -160.956/161.298/-266.017
+Object.rotation 117.052/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_gasstation_2]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_gasstation_2
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_gasstation_2
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 503
+
+rem [SpawnPoint: CPNAME_SK_SP16_gasstation_2]
+Object.create CPNAME_SK_SP16_gasstation_2
+Object.absolutePosition -121.763/161.298/-282.870
+Object.rotation -90.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_gasstation_3]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_gasstation_3
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_gasstation_3
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 503
+
+rem [SpawnPoint: CPNAME_SK_SP16_gasstation_3]
+Object.create CPNAME_SK_SP16_gasstation_3
+Object.absolutePosition -160.159/161.298/-319.513
+Object.rotation 0.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_gasstation_5]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_gasstation_5
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_gasstation_5
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 503
+
+rem [SpawnPoint: CPNAME_SK_SP16_gasstation_5]
+Object.create CPNAME_SK_SP16_gasstation_5
+Object.absolutePosition -179.000/161.298/-316.000
+Object.rotation 52.068/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_gasstation_6]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_gasstation_6
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_gasstation_6
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setGroup 1
+ObjectTemplate.setControlPointId 503
+
+rem [SpawnPoint: CPNAME_SK_SP16_gasstation_6]
+Object.create CPNAME_SK_SP16_gasstation_6
+Object.absolutePosition -171.873/162.497/-114.155
+Object.rotation 0.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_gasstation_7]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_gasstation_7
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_gasstation_7
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setGroup 1
+ObjectTemplate.setControlPointId 503
+
+rem [SpawnPoint: CPNAME_SK_SP16_gasstation_7]
+Object.create CPNAME_SK_SP16_gasstation_7
+Object.absolutePosition -160.068/162.497/-131.852
+Object.rotation 0.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_gasstation_8]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_gasstation_8
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_gasstation_8
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setGroup 1
+ObjectTemplate.setControlPointId 503
+
+rem [SpawnPoint: CPNAME_SK_SP16_gasstation_8]
+Object.create CPNAME_SK_SP16_gasstation_8
+Object.absolutePosition -150.157/162.497/-113.539
+Object.rotation 0.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_gasstation_9]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_gasstation_9
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_gasstation_9
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setGroup 2
+ObjectTemplate.setControlPointId 503
+
+rem [SpawnPoint: CPNAME_SK_SP16_gasstation_9]
+Object.create CPNAME_SK_SP16_gasstation_9
+Object.absolutePosition -236.019/163.399/-142.858
+Object.rotation 0.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_gasstation_10]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_gasstation_10
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_gasstation_10
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setGroup 2
+ObjectTemplate.setControlPointId 503
+
+rem [SpawnPoint: CPNAME_SK_SP16_gasstation_10]
+Object.create CPNAME_SK_SP16_gasstation_10
+Object.absolutePosition -253.533/163.399/-139.585
+Object.rotation 43.905/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_gasstation_11]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_gasstation_11
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_gasstation_11
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setGroup 2
+ObjectTemplate.setControlPointId 503
+
+rem [SpawnPoint: CPNAME_SK_SP16_gasstation_11]
+Object.create CPNAME_SK_SP16_gasstation_11
+Object.absolutePosition -252.868/163.399/-159.375
+Object.rotation 100.525/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_gasstation_0]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_gasstation_0
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_gasstation_0
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setGroup 2
+ObjectTemplate.setControlPointId 503
+
+rem [SpawnPoint: CPNAME_SK_SP16_gasstation_0]
+Object.create CPNAME_SK_SP16_gasstation_0
+Object.absolutePosition -231.691/163.413/-171.932
+Object.rotation 58.620/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_gasstation_12]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_gasstation_12
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_gasstation_12
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setGroup 1
+ObjectTemplate.setControlPointId 503
+
+rem [SpawnPoint: CPNAME_SK_SP16_gasstation_12]
+Object.create CPNAME_SK_SP16_gasstation_12
+Object.absolutePosition -135.397/163.769/-132.963
+Object.rotation -28.553/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_square_1]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_square_1
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_square_1
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 504
+
+rem [SpawnPoint: CPNAME_SK_SP16_square_1]
+Object.create CPNAME_SK_SP16_square_1
+Object.absolutePosition -209.750/155.900/105.603
+Object.rotation 90.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_square_3]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_square_3
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_square_3
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 504
+
+rem [SpawnPoint: CPNAME_SK_SP16_square_3]
+Object.create CPNAME_SK_SP16_square_3
+Object.absolutePosition -182.523/155.901/58.151
+Object.rotation 0.000/0.000/0.000
+Object.layer 6
+
+rem [SpawnPointTemplate: CPNAME_SK_SP16_square_4]
+ObjectTemplate.create SpawnPoint CPNAME_SK_SP16_square_4
+ObjectTemplate.activeSafe SpawnPoint CPNAME_SK_SP16_square_4
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.setSpawnPositionOffset 0/1.25/0
+ObjectTemplate.setControlPointId 504
+
+rem [SpawnPoint: CPNAME_SK_SP16_square_4]
+Object.create CPNAME_SK_SP16_square_4
+Object.absolutePosition -146.910/155.900/105.900
+Object.rotation -90.000/0.000/0.000
+Object.layer 6
+
+rem ********** Control Points **********
+rem [ControlPointTemplate: CPNAME_SK_SP16_hotel]
+ObjectTemplate.create ControlPoint CPNAME_SK_SP16_hotel
+ObjectTemplate.activeSafe ControlPoint CPNAME_SK_SP16_hotel
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.setNetworkableInfo ControlPointInfo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate flagpole
+rem -------------------------------------
+ObjectTemplate.setControlPointName CPNAME_SK_SP16_hotel
+ObjectTemplate.radius 5
+ObjectTemplate.team 1
+ObjectTemplate.controlPointId 501
+ObjectTemplate.areaValueTeam1 34
+ObjectTemplate.areaValueTeam2 34
+ObjectTemplate.timeToGetControl 25
+ObjectTemplate.timeToLoseControl 15
+
+rem [ControlPointTemplate: CPNAME_SK_SP16_market]
+ObjectTemplate.create ControlPoint CPNAME_SK_SP16_market
+ObjectTemplate.activeSafe ControlPoint CPNAME_SK_SP16_market
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.setNetworkableInfo ControlPointInfo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate flagpole
+rem -------------------------------------
+ObjectTemplate.setControlPointName CPNAME_SK_SP16_market
+ObjectTemplate.radius 10
+ObjectTemplate.team 1
+ObjectTemplate.controlPointId 502
+ObjectTemplate.areaValueTeam1 34
+ObjectTemplate.areaValueTeam2 34
+ObjectTemplate.timeToGetControl 40
+ObjectTemplate.timeToLoseControl 40
+
+rem [ControlPointTemplate: CPNAME_SK_SP16_gasstation]
+ObjectTemplate.create ControlPoint CPNAME_SK_SP16_gasstation
+ObjectTemplate.activeSafe ControlPoint CPNAME_SK_SP16_gasstation
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.setNetworkableInfo ControlPointInfo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate flagpole
+rem -------------------------------------
+ObjectTemplate.setControlPointName CPNAME_SK_SP16_gasstation
+ObjectTemplate.radius 10
+ObjectTemplate.team 2
+ObjectTemplate.controlPointId 503
+ObjectTemplate.timeToGetControl 0
+ObjectTemplate.timeToLoseControl 0
+ObjectTemplate.unableToChangeTeam 1
+
+rem [ControlPointTemplate: CPNAME_SK_SP16_square]
+ObjectTemplate.create ControlPoint CPNAME_SK_SP16_square
+ObjectTemplate.activeSafe ControlPoint CPNAME_SK_SP16_square
+ObjectTemplate.modifiedByUser dgo
+ObjectTemplate.setNetworkableInfo ControlPointInfo
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.physicsType Mesh
+rem -------------------------------------
+ObjectTemplate.addTemplate flagpole
+rem -------------------------------------
+ObjectTemplate.setControlPointName CPNAME_SK_SP16_square
+ObjectTemplate.radius 8
+ObjectTemplate.team 1
+ObjectTemplate.controlPointId 504
+ObjectTemplate.areaValueTeam1 34
+ObjectTemplate.areaValueTeam2 34
+ObjectTemplate.timeToGetControl 20
+ObjectTemplate.timeToLoseControl 20
+
+if v_arg1 == host
+
+   rem [ControlPoint: CPNAME_SK_SP16_hotel]
+   Object.create CPNAME_SK_SP16_hotel
+   Object.absolutePosition -194.373/158.220/11.374
+   Object.layer 6
+
+   rem [ControlPoint: CPNAME_SK_SP16_market]
+   Object.create CPNAME_SK_SP16_market
+   Object.absolutePosition -195.994/149.889/183.614
+   Object.layer 6
+
+   rem [ControlPoint: CPNAME_SK_SP16_gasstation]
+   Object.create CPNAME_SK_SP16_gasstation
+   Object.absolutePosition -161.030/161.287/-262.828
+   Object.layer 6
+
+   rem [ControlPoint: CPNAME_SK_SP16_square]
+   Object.create CPNAME_SK_SP16_square
+   Object.absolutePosition -184.780/155.518/97.329
+   Object.layer 6
+
+endIf
+
+CombatAreaManager.use 1
+CombatAreaManager.timeAllowedOutside 10.000000
+CombatArea.create CombatArea_0_SP16
+CombatArea.min 0.000000/0.000000
+CombatArea.max 0.000000/0.000000
+CombatArea.addAreaPoint -93.940216/-103.074738
+CombatArea.addAreaPoint -92.214111/-111.736786
+CombatArea.addAreaPoint -88.023529/-131.119354
+CombatArea.addAreaPoint -79.747589/-162.637909
+CombatArea.addAreaPoint -75.811981/-182.359741
+CombatArea.addAreaPoint -73.601654/-219.688629
+CombatArea.addAreaPoint -74.575378/-231.764832
+CombatArea.addAreaPoint -78.311737/-265.595245
+CombatArea.addAreaPoint -84.423035/-289.381866
+CombatArea.addAreaPoint -93.819153/-318.460266
+CombatArea.addAreaPoint -100.027618/-327.632263
+CombatArea.addAreaPoint -110.502319/-337.192322
+CombatArea.addAreaPoint -125.095795/-345.803833
+CombatArea.addAreaPoint -138.521973/-350.611725
+CombatArea.addAreaPoint -151.878815/-353.408844
+CombatArea.addAreaPoint -164.611847/-353.706879
+CombatArea.addAreaPoint -180.290802/-351.599670
+CombatArea.addAreaPoint -199.731018/-345.455261
+CombatArea.addAreaPoint -205.529053/-340.983612
+CombatArea.addAreaPoint -212.683441/-330.914429
+CombatArea.addAreaPoint -223.038696/-312.385376
+CombatArea.addAreaPoint -230.998718/-296.961121
+CombatArea.addAreaPoint -246.549988/-264.441589
+CombatArea.addAreaPoint -266.377991/-219.185577
+CombatArea.addAreaPoint -274.018066/-203.108765
+CombatArea.addAreaPoint -287.428375/-170.230408
+CombatArea.addAreaPoint -300.097534/-137.156586
+CombatArea.addAreaPoint -306.082153/-119.406830
+CombatArea.addAreaPoint -312.413269/-96.797394
+CombatArea.addAreaPoint -320.293579/-62.260193
+CombatArea.addAreaPoint -323.804810/-34.927490
+CombatArea.addAreaPoint -327.713013/-11.922119
+CombatArea.addAreaPoint -336.911224/9.524902
+CombatArea.addAreaPoint -350.101135/22.168518
+CombatArea.addAreaPoint -363.615082/32.998962
+CombatArea.addAreaPoint -381.044312/47.879944
+CombatArea.addAreaPoint -393.275482/63.857422
+CombatArea.addAreaPoint -402.224243/80.147827
+CombatArea.addAreaPoint -407.551514/102.704590
+CombatArea.addAreaPoint -409.776855/124.018860
+CombatArea.addAreaPoint -411.808655/147.498901
+CombatArea.addAreaPoint -409.631287/167.315674
+CombatArea.addAreaPoint -406.633026/179.481689
+CombatArea.addAreaPoint -401.373779/193.051758
+CombatArea.addAreaPoint -393.469513/205.476013
+CombatArea.addAreaPoint -382.448853/216.102112
+CombatArea.addAreaPoint -370.477875/227.669983
+CombatArea.addAreaPoint -357.694092/239.039307
+CombatArea.addAreaPoint -333.381317/260.367554
+CombatArea.addAreaPoint -319.711548/271.140930
+CombatArea.addAreaPoint -306.506439/279.156616
+CombatArea.addAreaPoint -290.812073/285.086853
+CombatArea.addAreaPoint -280.494324/286.330994
+CombatArea.addAreaPoint -265.962585/286.675110
+CombatArea.addAreaPoint -201.450195/286.667542
+CombatArea.addAreaPoint -170.027313/286.647705
+CombatArea.addAreaPoint -152.259735/285.128296
+CombatArea.addAreaPoint -142.473907/281.867432
+CombatArea.addAreaPoint -132.719421/276.334839
+CombatArea.addAreaPoint -124.378387/268.684814
+CombatArea.addAreaPoint -121.312256/260.809753
+CombatArea.addAreaPoint -119.203430/244.741272
+CombatArea.addAreaPoint -117.537994/-8.071167
+CombatArea.addAreaPoint -117.525299/-24.145752
+CombatArea.addAreaPoint -115.014191/-35.413940
+CombatArea.addAreaPoint -110.860657/-47.696625
+CombatArea.addAreaPoint -105.292999/-63.766266
+CombatArea.addAreaPoint -100.147247/-79.960297
+CombatArea.team 0
+CombatArea.vehicles 0
+CombatArea.layer 6
+CombatArea.usedByPathFinding 1
+

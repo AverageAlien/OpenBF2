@@ -58,6 +58,11 @@ A user may only give you this repository's URL and where their game is installed
 - **Bot AI**: Invasion-aware squad planning, defence/attack split, vehicle use and rear-spawn rules,
   AI commander artillery, bots kept inside the layer's combat area, tap fire at range.
 - **Native CCIP** bomb and rocket impact point for jets and attack helicopters.
+- **Iron Fist active protection** (hard-kill APS) on tank clones `ustnk_m1a2_aps`, `rutnk_t90_aps`
+  and `tnk_type98_aps`: two turret modules destroy incoming missiles, rockets and tank shells in their
+  arcs, with HUD arcs and charge counts, crew sounds, a launch effect with an interceptor trail seen
+  by everyone, and refills from supply crates, depots and support soldiers. Single player Strike at
+  Karkand 16 and Daqing Oilfields 16 use them.
 - **Mobility kill**: burning aircraft and vehicles lose engine power (helicopters spin), and get it
   back after a repair.
 - **Tank and APC rebalance**: APFSDS and HE shells sharing one breech (keys 1 and 3), slower turrets,
@@ -228,12 +233,14 @@ DXVK shows the frame rate (`DXVK_HUD=` turns it off).
 | `content/mods/openbf2/armorbuff_objects/`, `armorbuff_common/`, `armorbuff_menu/` | Tank/APC rebalance: changed vehicle and weapon tweaks, AI files, HE effects, cannon sounds, material tables, tank HUD and shell icons. Made by `tools/armorbuff/build_armorbuff.py` |
 | `content/mods/openbf2/aircraftdamage_objects/` | Damage smoke/fire stages of jets, helicopters and land vehicles, CCIP flags on aircraft weapons |
 | `content/mods/openbf2/ccip_menu_server/` | HUD files that draw the CCIP marker |
+| `content/mods/openbf2/aps_objects/`, `aps_menu/`, `aps_common/` | Active protection: the three tank clones with their modules, the module mesh and texture, launch and interceptor effects; the HUD arcs and charge counts; the crew sounds. Made by `tools/aps/build_aps.py` |
 | `content/mods/openbf2/Menu_client/` | `gameModes.con` with the Invasion game mode, added to `Menu_client.zip` |
-| `content/mods/openbf2/Levels/` | Invasion layers (`server/`, added to the level's `server.zip`) and their menu maps and `.desc` (`Info/`). Sharqi also gets the larger navmesh of the Nations At War version (`AIPathFinding/`) |
+| `content/mods/openbf2/Levels/` | Invasion layers (`server/`, added to the level's `server.zip`) and their menu maps and `.desc` (`Info/`). Sharqi also gets the larger navmesh of the Nations At War version (`AIPathFinding/`). The single player 16 layers of Strike at Karkand and Daqing Oilfields with the active protection tanks |
 | `content/tools/install_content.py` | The installer above |
 | `content/tools/openbf2/` | Build wrapper for Linux (`winbuild.sh`, `winbuild.cmd`, `msvc-env.cmd`) and launchers |
 | `content/tools/invasion/` | `make_invasion_layer.py` (first Invasion layer from a conquest layer), `editor_to_layer.py`, `make_strategic_areas.py` (AI area draft), `navcheck.py` (is a point on the navmesh) |
 | `content/tools/armorbuff/` | Builds the rebalance archives from the mod's own archives |
+| `content/tools/aps/` | `build_aps.py` (the active protection archives; rerun after `build_armorbuff.py`), `list_threats.py` (which projectiles the modules engage). `model/`: the module model `ironfist.blend`, `regen_from_g0l0.py` (after editing its G0L0 mesh: unwrap, texture bake from the mesh's materials, the other LODs and the export to `model/out/`; needs Blender 5.2 with the bf2-blender add-on), `build_ironfist_model.py` (the first version, from scratch) |
 | `content/tools/infomap-linux/` | Menu map generator (`generate_menumap.py <map> <mode>/<size> --mod openbf2`), a Linux port of worldlife's tool with X-Ray's resources |
 | `content/tools/port-map/` | Ports a level between mods, swapping factions and vehicles |
 | `content/downloads/` | Third-party downloads, unchanged: terrain shader fix, worldlife's info map generator 1.1.2, X-Ray's restyled resources, Rhino's "perfect minimap" kit |

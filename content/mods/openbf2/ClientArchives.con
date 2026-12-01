@@ -1,3 +1,6 @@
+fileManager.mountArchive aps_common.zip Common
+fileManager.mountArchive aps_menu.zip Menu
+fileManager.mountArchive aps_objects.zip Objects
 fileManager.mountArchive armorbuff_objects.zip Objects
 fileManager.mountArchive armorbuff_common.zip Common
 fileManager.mountArchive armorbuff_menu.zip Menu
