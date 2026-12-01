@@ -23,7 +23,6 @@
 
 #include <cctype>
 #include <cmath>
-#include <cstdio>
 #include <map>
 #include <sstream>
 #include <string>
@@ -98,25 +97,6 @@ bool normalise(Vec3& v)
         return false;
     v = makeVec(v.x / length, v.y / length, v.z / length);
     return true;
-}
-
-const char* stateName(ApsModuleState state)
-{
-    switch (state)
-    {
-    case ApsReady:     return "ready";
-    case ApsTracking:  return "tracking";
-    case ApsReloading: return "reloading";
-    case ApsEmpty:     return "empty";
-    }
-    return "?";
-}
-
-std::string format(const char* pattern, double a, double b = 0.0)
-{
-    char text[160];
-    std::snprintf(text, sizeof(text), pattern, a, b);
-    return text;
 }
 
 // The crew's team when anyone sits in the vehicle; false when it is empty.
@@ -197,45 +177,45 @@ bool timeToEnterBox(IObject* root, const Vec3& position, const Vec3& velocity, f
     return true;
 }
 
-// Why `entry` is not a threat the module at `module` may take now; empty when it is. Fills the time
-// until the round reaches the vehicle and its speed.
-std::string rejectReason(const ThreatEntry& entry, IObject* root, int team, const ActiveProtectionCompTemplate& tpl,
-                         const Mat4& module, float& timeToImpact, float& speed)
+// Whether `entry` is a threat the module at `module` may take now. Fills the time until the round reaches
+// the vehicle and its speed.
+bool isEngageable(const ThreatEntry& entry, IObject* root, int team, const ActiveProtectionCompTemplate& tpl,
+                  const Mat4& module, float& timeToImpact, float& speed)
 {
     GenericProjectile* projectile = entry.projectile;
     if (projectile->isSpent() || !projectile->getIsActive())
-        return "it hit something or detonated";
+        return false;
     IObject* launcher = projectile->getLauncherVehicle();
     if (launcher && getRootParent(launcher) == root)
-        return "fired by this vehicle";
+        return false;
     if (team != 0 && projectile->getTeam() == team)
-        return "friendly";
+        return false;
     const Math::Vec3* velocityPtr = projectile->getVelocity();
     if (!velocityPtr)
-        return "no velocity";
+        return false;
     const Vec3 velocity = *velocityPtr;
     speed = std::sqrt(dot(velocity, velocity));
     if (speed < tpl.getMinThreatSpeed() || speed > tpl.getMaxThreatSpeed())
-        return format("speed %.0f m/s outside the window", speed);
+        return false;
     if (entry.needsSpeed && speed < aps::kApsUnguidedMinSpeed)
-        return format("unguided at %.0f m/s", speed);
+        return false;
     const Vec3 position = projectile->getAbsolutePosition();
     const Vec3 offset = sub(position, makeVec(module.m[12], module.m[13], module.m[14]));
     const float distance = std::sqrt(dot(offset, offset));
     if (distance > tpl.getDetectionRange())
-        return format("out of range (%.0f m)", distance);
+        return false;
     const float x = offset.x * module.m[0] + offset.y * module.m[1] + offset.z * module.m[2];
     const float y = offset.x * module.m[4] + offset.y * module.m[5] + offset.z * module.m[6];
     const float z = offset.x * module.m[8] + offset.y * module.m[9] + offset.z * module.m[10];
     const float yaw = std::atan2(x, z) * kRadToDeg;
     if (std::fabs(yaw) > tpl.getHorizontalArc() * 0.5f)
-        return format("left the arc (%.0f deg off the module's facing)", yaw);
+        return false;
     const float pitch = std::atan2(y, std::sqrt(x * x + z * z)) * kRadToDeg;
     if (pitch < tpl.getVerticalMin() || pitch > tpl.getVerticalMax())
-        return format("outside the vertical arc (%.0f deg)", pitch);
+        return false;
     if (!timeToEnterBox(root, position, velocity, tpl.getHitMargin(), timeToImpact))
-        return "its path misses the vehicle";
-    return std::string();
+        return false;
+    return true;
 }
 
 void collectFrom(IObject* object, std::vector<ActiveProtectionComp*>& out)
@@ -387,7 +367,7 @@ ActiveProtectionComp::ActiveProtectionComp(ActiveProtectionCompTemplate* compone
 
 ActiveProtectionComp::~ActiveProtectionComp()
 {
-    dropTarget(0);
+    dropTarget(false);
 }
 
 void ActiveProtectionComp::addRef()
@@ -427,7 +407,7 @@ void ActiveProtectionComp::init(IObject* object)
 
 void ActiveProtectionComp::destroy()
 {
-    dropTarget(0);
+    dropTarget(false);
 }
 
 void ActiveProtectionComp::setObject(IObject* object)
@@ -460,39 +440,21 @@ ActiveProtectionCompTemplate* ActiveProtectionComp::getModuleTemplate() const
     return m_template;
 }
 
-// Releases the claimed threat. With a reason the module goes back to Ready (it was tracking).
-void ActiveProtectionComp::dropTarget(const char* reason)
+// Releases the claimed threat. With `backToReady` a tracking module goes back to Ready.
+void ActiveProtectionComp::dropTarget(bool backToReady)
 {
     if (!m_target)
         return;
-    GenericProjectile* target = m_target;
-    ThreatEntry* entry = findThreat(target);
+    ThreatEntry* entry = findThreat(m_target);
     if (entry && entry->claimedBy == this)
         entry->claimedBy = 0;
     m_target = 0;
-    if (reason && m_state == ApsTracking)
-    {
-        const double tracked = entry ? WorldPref::getWorldTime() - entry->detectedAt : 0.0;
-        char text[256];
-        std::snprintf(text, sizeof(text), "%s; projectile %u, %.2f s since the vehicle saw it", reason,
-                      entry ? target->getObjectId() : 0u, tracked);
-        setState(ApsReady, text);
-    }
+    if (backToReady && m_state == ApsTracking)
+        setState(ApsReady);
 }
 
-// [TEMP] [RETIRE-WHEN: aps-tested] The [APS] stderr lines let the first in-game tests follow each
-// module (the run log keeps stderr). Remove them once interception is confirmed and the HUD shows
-// the states.
-void ActiveProtectionComp::setState(ApsModuleState state, const char* reason, bool send)
+void ActiveProtectionComp::setState(ApsModuleState state, bool send)
 {
-    if (m_state != state)
-    {
-        const Vec3 position = m_object ? m_object->getAbsolutePosition() : makeVec(0.0f, 0.0f, 0.0f);
-        std::fprintf(stderr, "[APS] module %u (%.1f %.1f %.1f): %s -> %s (%s), charges %d\n",
-                     m_object ? m_object->getObjectId() : 0u, position.x, position.y, position.z,
-                     stateName(m_state), stateName(state), reason, m_charges);
-        std::fflush(stderr);
-    }
     const bool changed = m_state != state;
     m_state = state;
     if (send && changed)
@@ -542,10 +504,8 @@ bool ActiveProtectionComp::refill(float fraction)
         m_refillProgress = 0.0f;
     if (!added)
         return false;
-    std::fprintf(stderr, "[APS] module %u refilled to %d charges\n", m_object ? m_object->getObjectId() : 0u, m_charges);
-    std::fflush(stderr);
     if (m_state == ApsEmpty)
-        setState(ApsReady, "refilled");
+        setState(ApsReady);
     else
         sendEvent(false, makeVec(0.0f, 0.0f, 0.0f), 0);
     return true;
@@ -603,7 +563,8 @@ void ActiveProtectionComp::playFireEffect(const Vec3& at)
     frame.m[8] = forward.x; frame.m[9] = forward.y; frame.m[10] = forward.z;
     frame.m[12] = origin.x; frame.m[13] = origin.y; frame.m[14] = origin.z;
 
-    const bool fired = !tpl.getFireEffect().empty() && startEffect(tpl.getFireEffect(), frame);
+    if (!tpl.getFireEffect().empty())
+        startEffect(tpl.getFireEffect(), frame);
 
     // The interceptor's path: one interceptor effect every `spacing` metres from the barrels to the blast.
     int pieces = 0;
@@ -620,10 +581,6 @@ void ActiveProtectionComp::playFireEffect(const Vec3& at)
             ++pieces;
         }
     }
-    std::fprintf(stderr, "[APS] module %u fire effect %s: %s; interceptor %s: %d pieces over %.1f m\n",
-                 m_object->getObjectId(), tpl.getFireEffect().c_str(), fired ? "started" : "not started",
-                 tpl.getInterceptorEffect().c_str(), pieces, distance);
-    std::fflush(stderr);
 #else
     (void)at;
 #endif
@@ -639,7 +596,7 @@ void ActiveProtectionComp::handleUpdate(float deltaTime)
         m_timer -= deltaTime;
         if (m_timer > 0.0f)
             return;
-        setState(m_charges > 0 ? ApsReady : ApsEmpty, "reloaded");
+        setState(m_charges > 0 ? ApsReady : ApsEmpty);
     }
     if (m_state == ApsEmpty)
         return;
@@ -648,7 +605,7 @@ void ActiveProtectionComp::handleUpdate(float deltaTime)
     int team = 0;
     if (!root || !crewTeam(root, team))
     {
-        dropTarget("the crew left");
+        dropTarget(true);
         return;
     }
 
@@ -671,16 +628,15 @@ void ActiveProtectionComp::handleUpdate(float deltaTime)
         ThreatEntry* entry = m_target ? findThreat(m_target) : 0;
         if (!entry || entry->claimedBy != this)
         {
-            dropTarget("it is gone");
+            dropTarget(true);
         }
         else
         {
             float timeToImpact = 0.0f;
             float speed = 0.0f;
-            const std::string reason = rejectReason(*entry, root, team, tpl, module, timeToImpact, speed);
-            if (!reason.empty())
+            if (!isEngageable(*entry, root, team, tpl, module, timeToImpact, speed))
             {
-                dropTarget(reason.c_str());
+                dropTarget(true);
             }
             else
             {
@@ -692,16 +648,12 @@ void ActiveProtectionComp::handleUpdate(float deltaTime)
                 GenericProjectile* target = m_target;
                 const Vec3 at = target->getAbsolutePosition();
                 const unsigned int hash = aps::templateNameHash(target->getTemplate()->getName());
-                std::fprintf(stderr, "[APS] module %u intercepts %s (projectile %u) at (%.1f %.1f %.1f), %.1f m/s, "
-                             "%.2f s before impact, %.2f s after the vehicle saw it\n",
-                             m_object->getObjectId(), target->getTemplate()->getName().c_str(), target->getObjectId(),
-                             at.x, at.y, at.z, speed, timeToImpact, now - entry->detectedAt);
-                dropTarget(0);
+                dropTarget(false);
                 --m_charges;
                 m_timer = tpl.getReloadTime();
                 target->interceptByActiveProtection();
                 playFireEffect(at);
-                setState(ApsReloading, "fired", false);
+                setState(ApsReloading, false);
                 sendEvent(true, at, hash);
                 return;
             }
@@ -718,7 +670,7 @@ void ActiveProtectionComp::handleUpdate(float deltaTime)
             continue;
         float timeToImpact = 0.0f;
         float speed = 0.0f;
-        if (!rejectReason(list[i], root, team, tpl, module, timeToImpact, speed).empty())
+        if (!isEngageable(list[i], root, team, tpl, module, timeToImpact, speed))
             continue;
         if (!best || timeToImpact < bestTime)
         {
@@ -735,11 +687,7 @@ void ActiveProtectionComp::handleUpdate(float deltaTime)
         best->detectedAt = now;
     }
     m_target = best->projectile;
-    char text[200];
-    std::snprintf(text, sizeof(text), "%s, projectile %u, %.2f s of the reaction time left",
-                  best->projectile->getTemplate()->getName().c_str(), best->projectile->getObjectId(),
-                  tpl.getReactionTime() - (now - best->detectedAt));
-    setState(ApsTracking, text);
+    setState(ApsTracking);
 }
 
 // ---------------------------------------------------------------------------------------------

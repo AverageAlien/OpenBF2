@@ -97,9 +97,9 @@ public:
     void playFireEffect(const Vec3& at);
 
 private:
-    void setState(ApsModuleState state, const char* reason, bool send = true);
+    void setState(ApsModuleState state, bool send = true);
     void sendEvent(bool fired, const Vec3& at, unsigned int projectileTemplateHash);
-    void dropTarget(const char* reason);
+    void dropTarget(bool backToReady);
 
     int m_refCount;
     ActiveProtectionCompTemplate* m_template;
