@@ -69,6 +69,7 @@
 #include "../GameEvents/LeaveSquadEvent.h"
 #include "../GameEvents/MedalEvent.h"
 #include "../GameEvents/MissileInitEvent.h"
+#include "../GameEvents/ActiveProtectionEvent.h"   // [CHOSEN] OpenBF2 active protection
 #include "../GameEvents/PlayerTearGassedEvent.h"
 #include "../GameEvents/RadioMessageEvent.h"
 #include "../GameEvents/PythonCommandEvent.h"
@@ -1029,6 +1030,7 @@ GameEventMakerMaker<GrapplingHookCreateEvent>  g_grapplingHookCreateEventMaker;
 GameEventMakerMaker<GrapplingHookUpdateEvent>  g_grapplingHookUpdateEventMaker;
 GameEventMakerMaker<PlayerTearGassedEvent>     g_playerTearGassedEventMaker;
 GameEventMakerMaker<SetNightVisionEvent>       g_setNightVisionEventMaker;
+GameEventMakerMaker<ActiveProtectionEvent>     g_activeProtectionEventMaker;   // [CHOSEN] OpenBF2
 GameEventMakerMaker<VerifyPlayerTeamEvent>     g_verifyPlayerTeamEventMaker;
 GameEventMakerMaker<FixPlayerTeamEvent>        g_fixPlayerTeamEventMaker;
 
@@ -1173,6 +1175,8 @@ bool Game::registerGameEvents()
     gameEventRegistry->registerEventMaker(GESetNightVisionEvent, "SetNightVisionEvent",      &g_setNightVisionEventMaker);
     gameEventRegistry->registerEventMaker(GEVerifyPlayerTeam,    "VerifyPlayerTeamEvent",    &g_verifyPlayerTeamEventMaker);
     gameEventRegistry->registerEventMaker(GEFixPlayerTeam,       "FixPlayerTeamEvent",       &g_fixPlayerTeamEventMaker);
+    // [CHOSEN, not recovered] OpenBF2 active protection (id 70; the type field stays seven bits wide).
+    gameEventRegistry->registerEventMaker(ActiveProtectionEvent::kType, "ActiveProtectionEvent", &g_activeProtectionEventMaker);
 
     return true;
 }

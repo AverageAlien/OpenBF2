@@ -391,6 +391,15 @@ public:
     virtual float getVisualBoundingRadius() const;
     bool getIsTracer() const;
 
+    // [CHOSEN, not recovered] OpenBF2 active protection (ActiveProtectionCompTemplate.h).
+    // True once the round has detonated or been hidden and only waits for its removal.
+    bool isSpent() const { return m_byte181; }
+    // A seeker, a follow component or an engine: the automatic threat rule counts it at any speed.
+    bool isPropelledOrGuided() const;
+    // Detonates the round where it is, as an impact on nothing would; a round that cannot detonate
+    // yet (arming delay) is removed instead.
+    void interceptByActiveProtection();
+
 private:
     // THE retail ELF layout, +0x148..+0x237, read from the 845-byte constructor. Bundle occupies
     // 0..0x13B; the two interface sub-objects sit at +0x13C and +0x144. These offsets are

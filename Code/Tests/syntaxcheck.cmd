@@ -484,6 +484,8 @@ cl %FLAGS% "%~dp0..\BF2\Game\GameEvents\GrapplingHookCreateEvent.cpp"
 if errorlevel 1 set /a RC+=1
 cl %FLAGS% "%~dp0..\BF2\Game\GameEvents\GrapplingHookUpdateEvent.cpp"
 if errorlevel 1 set /a RC+=1
+cl %FLAGS% "%~dp0..\BF2\Game\GameEvents\ActiveProtectionEvent.cpp"
+if errorlevel 1 set /a RC+=1
 cl %FLAGS% "%~dp0..\BF2\Game\GameEvents\TargetDirectionEvent.cpp"
 if errorlevel 1 set /a RC+=1
 cl %FLAGS% "%~dp0..\BF2\Game\Objects\TemplateLeaves.cpp"
@@ -513,6 +515,8 @@ if errorlevel 1 set /a RC+=1
 cl %FLAGS% "%~dp0..\BF2\Game\Objects\AbilityHudCompTemplate.cpp"
 if errorlevel 1 set /a RC+=1
 cl %FLAGS% "%~dp0..\BF2\Game\Objects\WarningHudCompTemplate.cpp"
+if errorlevel 1 set /a RC+=1
+cl %FLAGS% "%~dp0..\BF2\Game\Objects\ActiveProtectionCompTemplate.cpp"
 if errorlevel 1 set /a RC+=1
 cl %FLAGS% "%~dp0..\BF2\Game\Objects\HelpHudCompTemplate.cpp"
 if errorlevel 1 set /a RC+=1
@@ -1183,6 +1187,8 @@ cl %FLAGS0% "%~dp0..\BF2\Game\Objects\AbilityHudCompTemplate.cpp"
 if errorlevel 1 set /a RC+=1
 cl %FLAGS0% "%~dp0..\BF2\Game\Objects\WarningHudCompTemplate.cpp"
 if errorlevel 1 set /a RC+=1
+cl %FLAGS0% "%~dp0..\BF2\Game\Objects\ActiveProtectionCompTemplate.cpp"
+if errorlevel 1 set /a RC+=1
 cl %FLAGS0% "%~dp0..\BF2\Game\Objects\HelpHudCompTemplate.cpp"
 if errorlevel 1 set /a RC+=1
 cl %FLAGS0% "%~dp0..\BF2\Menu\BF2HudManagerGameLogicEvents.cpp"
@@ -1284,6 +1290,8 @@ if errorlevel 1 set /a RC+=1
 cl %FLAGS0% "%~dp0..\BF2\Menu\HudAmmo.cpp"
 if errorlevel 1 set /a RC+=1
 cl %FLAGS0% "%~dp0..\BF2\Menu\HudCcip.cpp"
+if errorlevel 1 set /a RC+=1
+cl %FLAGS0% "%~dp0..\BF2\Menu\HudAps.cpp"
 if errorlevel 1 set /a RC+=1
 cl %FLAGS0% "%~dp0..\BF2\Menu\HudVehicleInformation.cpp"
 if errorlevel 1 set /a RC+=1

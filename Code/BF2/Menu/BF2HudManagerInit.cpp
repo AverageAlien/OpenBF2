@@ -1,6 +1,7 @@
 // HUD initialization. [INFERRED] Source split from Menu/BF2HudManager.cpp.
 #include "BF2HudManager.h"
 #include "HudCcip.h"
+#include "HudAps.h"
 #include "HudAwardCatalogue.h"
 #if !DEDICATED
 #include "HudVoip.h"
@@ -248,6 +249,11 @@ bool BF2HudManager::registerHudData()
     if (!hudCcip) {
         hudCcip=new HudCcip;
         hudCcip->registerData();
+    }
+    // [CHOSEN, not recovered] OpenBF2 active protection arcs and charges; registers once.
+    if (!hudAps) {
+        hudAps=new HudAps;
+        hudAps->registerData();
     }
     return true;
 }

@@ -112,6 +112,7 @@ GenericProjectileTemplate::GenericProjectileTemplate()
     m_detonateAfterProjectileStopped = 0;
     m_detonateAfterProjectileStoppedMinSpeed = 0.125f;
     m_canPickup = 0;
+    m_apsThreat = -1;
 
     updateFlags(2, 0);
 
@@ -322,6 +323,7 @@ bool GenericProjectileTemplate::makeScript(io::IStream* stream)
     if (m_useProjectileCamera) out << "ObjectTemplate.useProjectileCamera " << bool(m_useProjectileCamera) << std::endl;
     if (m_byte1FA) out << "ObjectTemplate.visibleOn3dMap " << bool(m_byte1FA) << std::endl;
     if (m_field1FC != -1) out << "ObjectTemplate.3dMapIcon " << m_field1FC << std::endl;
+    if (m_apsThreat != -1) out << "ObjectTemplate.apsThreat " << m_apsThreat << std::endl;
     const std::string text = out.str();
     return stream->write(text.c_str(), static_cast<unsigned int>(text.size())) == text.size();
 }

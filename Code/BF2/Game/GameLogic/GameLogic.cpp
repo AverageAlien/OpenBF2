@@ -109,6 +109,7 @@
 #include "../Common/GameEvent.h"               // PostRemoteEvent - the death broadcast (id 10)
 #include "../Objects/GameLogicComp/IArmorGLComp.h"   // getLastHitPlayer / the abandoned-soldier arm
 #include "Player.h"                            // the +0xD8 kill latch (friend) + hfe::getPlayer
+#include "../Objects/ActiveProtectionCompTemplate.h"   // [CHOSEN] OpenBF2 APS refill
 #include <cmath>
 
 #include <list>
@@ -3364,6 +3365,9 @@ bool GameLogic::replenishAmmo(world::IObject* object, float amount, world::IPlay
                     anyTaken = replenish - left > 0.0f;
             }
         }
+        // [CHOSEN, not recovered] OpenBF2 active protection: the same percentage refills the APS charges.
+        if (world::aps::refillVehicle(object, replenish / 100.0f))
+            anyTaken = true;
     }
 
     if (outAmount)

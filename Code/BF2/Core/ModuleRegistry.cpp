@@ -203,6 +203,7 @@ class DestroyableWindowsBundleTemplate; class DropVehicleTemplate; class Dynamic
 class EffectBundleTemplate; class EmitterTemplate; class EngineTemplate; class EntryPointTemplate;
 class EnvMapTemplate; class ExplosivesFireCompTemplate; class FixedTargetCompTemplate;
 class FloatingBundleTemplate; class ForceObjectTemplate; class FreeCameraTemplate;
+class ActiveProtectionCompTemplate;   // [CHOSEN, not recovered] OpenBF2
 class GenericFireArmTemplate; class GenericProjectileTemplate;
 class GrapplingHookRopeContainerTemplate; class GrapplingHookRopeTemplate;
 class GroundEffectBundleTemplate; class HelpHudCompTemplate; class HookLinkTemplate;
@@ -746,6 +747,8 @@ void GameLogicCompModule::getClassList(std::vector<ClassRegInfo>& out)
     out.push_back(ClassRegInfo{CID_ArmorGLCompTemplate, "dice.hfe.world.TemplateComponent.Armor", &world::ClassFactory<world::ArmorGLCompTemplate>::create});
     out.push_back(ClassRegInfo{CID_AbilityGLCompTemplate, "dice.hfe.world.TemplateComponent.Ability", &world::ClassFactory<world::AbilityGLCompTemplate>::create});
     out.push_back(ClassRegInfo{CID_RadioGLCompTemplate, "dice.hfe.world.TemplateComponent.Radio", &world::ClassFactory<world::RadioGLCompTemplate>::create});
+    // [CHOSEN, not recovered] OpenBF2 active protection module (Game/Objects/ActiveProtectionCompTemplate.h).
+    out.push_back(ClassRegInfo{CID_ActiveProtectionCompTemplate, "dice.hfe.world.TemplateComponent.ActiveProtection", &world::ClassFactory<world::ActiveProtectionCompTemplate>::create});
 }
 void GameLogicCompModule::getSingletonList(std::vector<SingletonRegInfo>&) {}
 

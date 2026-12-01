@@ -260,6 +260,8 @@ BF2_CONSOLE_PROPERTY(tracerInterval, int, activeGenericProjectile(),
 BF2_CONSOLE_PROPERTY(tracerTemplate, std::string, activeGenericProjectile(),
                      setTracerTemplateName, getTracerTemplateName, kProjectileCompConsoleTag)
 BF2_CONSOLE_FIELD(trailEffectTemplate, std::string, activeGenericProjectile(), m_string208, kProjectileCompConsoleTag)
+// [CHOSEN, not recovered] OpenBF2 active protection: -1 automatic rule, 0 never, 1 always a threat.
+BF2_CONSOLE_FIELD(apsThreat, int, activeGenericProjectile(), m_apsThreat, kProjectileCompConsoleTag)
 
 // Projectile map-marker properties share their spelling with SupplyObject properties.
 // The active-template class gate selects the correct receiver; both bindings are required.

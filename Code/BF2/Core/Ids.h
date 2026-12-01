@@ -525,6 +525,13 @@ const unsigned int IID_ISector                              = 2064630781u;
 const unsigned int CID_PortalPassing                        = 3711596283u;
 const unsigned int IID_IPortalManager                       = 3779117819u;
 const unsigned int IID_IPortalPassing                       = 3936769275u;
+
+// [CHOSEN, not recovered] OpenBF2 active protection (Game/Objects/ActiveProtectionCompTemplate.h).
+// No shipped image has these classes; the values sit outside every retail id range.
+const unsigned int IID_IActiveProtectionComp                = 9995001u;
+const unsigned int CID_ActiveProtectionComp                 = 9995002u;
+const unsigned int IID_IActiveProtectionCompTemplate        = 9995003u;
+const unsigned int CID_ActiveProtectionCompTemplate         = 9995004u;
 } // namespace world
 
 namespace io {   // 84 - the pseudo-random scheme

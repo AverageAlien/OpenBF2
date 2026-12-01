@@ -22,6 +22,7 @@
 #include "../IWeaponObject.h"
 #include "../../IGame.h"                         // game->destroyObject (+0xA0) - the empty-crate arm
 #include "../GameLogicComp/IArmorGLComp.h"       // isDestroyed (slot 21) - update's opening call
+#include "../ActiveProtectionCompTemplate.h"         // [CHOSEN] OpenBF2 APS refill
 
 namespace dice {
 namespace hfe {
@@ -248,6 +249,9 @@ void SupplyObject::reloadAmmo(IObject* object)
             }
         }
     }
+    // [CHOSEN, not recovered] OpenBF2 active protection: the same percentage refills the APS charges.
+    if (!hasEmptyAmmoStorage())
+        aps::refillVehicle(object, m_template->refillAmmoSpeed / 5.0f / 100.0f);
 }
 
 // heal - 0x81BE3C0, 811 B. The damage arm deliberately runs before the heal arm, makes a dead

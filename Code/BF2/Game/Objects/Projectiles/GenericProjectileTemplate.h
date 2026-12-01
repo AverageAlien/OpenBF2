@@ -1,7 +1,8 @@
 // Path: [INFERRED] beside attested GenericProjectile.cpp; recovered from the ELF.
 // Projectile template (CID 38201) with component-defined collision and detonation behavior.
 // [PLATFORM] documented offsets are retail ELF: size 0x224, IProjectileObjectTemplate +0x17C.
-// MSVC x86 uses size 0x2FC and interface +0x204; do not force STL layouts to ELF offsets.
+// MSVC x86 uses size 0x2FC (before the appended OpenBF2 m_apsThreat) and interface +0x204; do not
+// force STL layouts to ELF offsets.
 
 #ifndef GAME_OBJECTS_PROJECTILES_GENERICPROJECTILETEMPLATE_H   // [INFERRED] guard style
 #define GAME_OBJECTS_PROJECTILES_GENERICPROJECTILETEMPLATE_H
@@ -150,6 +151,11 @@ public:
     unsigned char   m_detonateAfterProjectileStopped;         // +0x218 ctor 0
     float           m_detonateAfterProjectileStoppedMinSpeed; // +0x21C ctor 0.125f
     unsigned char   m_canPickup;                              // +0x220 ctor 0
+
+    // [CHOSEN, not recovered] OpenBF2 active protection (ActiveProtectionCompTemplate.h): -1 (the
+    // default) applies the automatic threat rule, 0 is never intercepted, 1 always counts as a
+    // threat inside a module's speed window. Console apsThreat.
+    int             m_apsThreat;
 };
 
 } // namespace world

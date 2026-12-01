@@ -13,6 +13,7 @@
 #include "../IWeaponObject.h"
 #include "../../IGame.h"
 #include "../../IGameLogic.h"
+#include "../ActiveProtectionCompTemplate.h"   // [CHOSEN] OpenBF2 APS refill
 #include <cmath>
 #include <cstdlib>
 #include <sstream>
@@ -221,6 +222,8 @@ void SupplyDepot::reloadAmmo(IObject* object)
 {
     IPlayerControlObject* pco = depotPco(object);
     if (!pco) return;
+    // [CHOSEN, not recovered] OpenBF2 active protection: a tenth of the APS charges per depot pass.
+    aps::refillVehicle(object, 0.1f);
     std::map<int, IPlayerControlObject*>* pcos = pco->getPcos();
     for (auto seat = pcos->begin(); seat != pcos->end(); ++seat)
     {

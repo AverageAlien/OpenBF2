@@ -35,6 +35,7 @@
 #include "../Game/Objects/LandingGearTemplate.h"            // Added
 #include "../Game/Objects/RotationalBundleLeaves.h"         // Added
 #include "../Game/Objects/RemoteControlledObjectTemplate.h"  // Added
+#include "../Game/Objects/ActiveProtectionCompTemplate.h"    // [CHOSEN] OpenBF2
 
 // Explicit instantiation emits ClassFactory<T>::create for each complete, unambiguous T below.
 template struct dice::hfe::world::ClassFactory<dice::hfe::world::AbilityGLCompTemplate>;
@@ -104,6 +105,7 @@ template struct dice::hfe::world::ClassFactory<dice::hfe::world::TriggerTemplate
 template struct dice::hfe::world::ClassFactory<dice::hfe::world::UAVVehicleTemplate>;
 template struct dice::hfe::world::ClassFactory<dice::hfe::world::VehicleHudCompTemplate>;
 template struct dice::hfe::world::ClassFactory<dice::hfe::world::WarningHudCompTemplate>;
+template struct dice::hfe::world::ClassFactory<dice::hfe::world::ActiveProtectionCompTemplate>;   // [CHOSEN] OpenBF2
 template struct dice::hfe::world::ClassFactory<dice::hfe::world::WeaponBasedRecoilCompTemplate>;
 template struct dice::hfe::world::ClassFactory<dice::hfe::world::WeaponHudCompTemplate>;
 template struct dice::hfe::world::ClassFactory<dice::hfe::world::WindAffectorTemplate>;

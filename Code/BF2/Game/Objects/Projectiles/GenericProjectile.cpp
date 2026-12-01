@@ -46,6 +46,7 @@
 #include "../../../Scene/Object/PlayerManager.h"
 #include "../../../Scene/Object/ObjectTypes/Base/ObjectTemplateManager.h"
 #include "../../../Scene/Object/ObjectTypes/Game/IPlayerControlObject.h"
+#include "../ActiveProtectionCompTemplate.h"     // [CHOSEN] OpenBF2 active protection threat list
 #include "../Fx/FxTrace.h"                  // [TEMP] BF2_TRACE_FX - detonate's three trace lines
 
 namespace dice {
@@ -301,6 +302,7 @@ IBase* createTracerGeometry(IObjectTemplate* erasedTemplate)
 
 GenericProjectile::~GenericProjectile()
 {
+    aps::projectileReset(this);     // [CHOSEN] OpenBF2 active protection: never left in the threat list
     dropWeakBlock(m_interpolationProxyWeak);
     dropWeakBlock(m_localPredictedWeak);
     dropWeakBlock(m_associatedTracerWeak);
@@ -506,6 +508,7 @@ void GenericProjectile::resetProjectile(bool a2)
 
     if (m_template->m_addToProjectileList)
         gameLogic->removeProjectile(this);
+    aps::projectileReset(this);     // [CHOSEN] OpenBF2 active protection
 
     // . Drop this projectile from the AI's collision tracking before the trail goes.
     if (ai::CommonSingletonServer::m_iBFCollisionHandler)
@@ -1206,6 +1209,7 @@ void GenericProjectile::activate()
     ++m_dword1B8;
     if (m_template->m_addToProjectileList)
         gameLogic->addProjectile(this);
+    aps::projectileActivated(this); // [CHOSEN] OpenBF2 active protection
 
     if (m_collisionComp)
         m_collisionComp->activate();
@@ -1790,6 +1794,25 @@ bool GenericProjectile::getDamageMandownSoldiers() const
 }
 
 bool GenericProjectile::getIsActive() const { return m_isActive; }
+
+// [CHOSEN, not recovered] OpenBF2 active protection.
+bool GenericProjectile::isPropelledOrGuided() const
+{
+    return m_seekComp || m_followComp || m_template->m_field1EC > 0.0f;
+}
+
+void GenericProjectile::interceptByActiveProtection()
+{
+    if (m_byte181)
+        return;
+    detonate(false);
+    if (!m_byte181)
+    {
+        hideProjectile();
+        objectManager->postMessage(this, static_cast<TemplateMessage>(32),
+                                   getNetworkable() && gameLogic->isServer() ? 0.5f : 0.0f);
+    }
+}
 void GenericProjectile::setTeam(int team)   { m_team = team; }
 int  GenericProjectile::getTeam()           { return m_team; }
 
