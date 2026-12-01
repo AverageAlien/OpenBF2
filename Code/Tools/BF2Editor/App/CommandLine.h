@@ -39,6 +39,7 @@ struct EditorOptions
     int         useArchives;                // +useArchives 0|1, +useZipArchives 0|1; -1 = not given
     int         looseObjects;               // +looseObjects 0|1 (editor): leave the object archives unmounted; -1 = not given
     int         looseCommon;                // +looseCommon 0|1 (editor): leave the Common archives unmounted; -1 = not given
+    int         looseFirst;                 // +looseFirst 0|1 (editor): loose Objects files before the archives; -1 = not given
     int         editableTerrain;            // +editableTerrain 0|1 (editor): the renderer's TerrainEditable; -1 = not given
     int         hud;                        // +hud 0|1 (editor): the game's HUD in the view (on unless 0); -1 = not given
     int         skipContentCheck;           // +skipBF2ContentCheck 0|1; -1 = not given

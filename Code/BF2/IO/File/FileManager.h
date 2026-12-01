@@ -162,7 +162,18 @@ public:
     // Returns the archive list whose mount point prefixes dir, or null when none matches.
     std::vector<IArchive*>* findArchives(const std::string& dir);
 
+#if defined(BF2_IMAGE_EDITOR) && BF2_IMAGE_EDITOR
+    // [CHOSEN, not recovered] editor-only: reads under this mount point (e.g. "Objects") take a loose
+    // file along the search paths before the archives mounted there, so a template extracted on its own
+    // is edited while the archives stay mounted. Empty (the default) keeps the retail order.
+    static void setLooseFirstMount(const std::string& mountPath);
+#endif
+
 private:
+#if defined(BF2_IMAGE_EDITOR) && BF2_IMAGE_EDITOR
+    bool isLooseFirst(const std::string& path);
+    std::string findLooseFirst(const std::string& name);
+#endif
     // Layout, 68 (0x44) bytes
     /* 0x00 */ void*           pVMT;
     /* 0x04 */ int             m_refCount;

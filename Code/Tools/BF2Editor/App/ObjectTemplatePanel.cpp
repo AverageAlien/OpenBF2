@@ -531,8 +531,9 @@ void ObjectTemplatePanel::draw(EditSession& session, bool* open)
                 continue;
             }
             if (document.archived)
-                ImGui::TextColored(kNote, "read from a mounted archive: read-only (extract the object archives and use "
-                                          "+looseObjects 1 to edit it)");
+                ImGui::TextColored(kNote, "read from a mounted archive: read-only (copy it into the mod's loose Objects "
+                                          "folder and reopen the level, or extract the object archives and use "
+                                          "+looseObjects 1)");
             else
                 ImGui::TextDisabled("loose; saved with the level to %s%s", document.writePath.c_str(),
                                     document.modified() ? " (modified)" : "");

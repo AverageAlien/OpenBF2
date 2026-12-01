@@ -23,6 +23,7 @@ struct EngineConfig
     bool        useArchives;    // mount the mod's ServerArchives.con / ClientArchives.con zips (read-only)
     bool        looseObjects;   // ... but not those mounted at Objects (the object editor's loose mode)
     bool        looseCommon;    // ... nor those mounted at Common (the material editor's loose mode)
+    bool        looseFirst;     // with the Objects archives mounted, a loose file under Objects is read before them
     bool        ignoreAsserts;  // Vars "hack-ignore-asserts" = 1: an Assert is logged instead of exit(1)
     bool        hud = false;    // the game's HUD: its modules, the HudManager singleton and its init (needs a window)
 
@@ -36,7 +37,7 @@ struct EngineConfig
     // pure device): ImGui's DX9 backend reads device state back.
     std::vector<std::pair<std::string, std::string> > rendererOptions;
 
-    EngineConfig() : useArchives(true), looseObjects(false), looseCommon(false), ignoreAsserts(false), window(0), width(0),
+    EngineConfig() : useArchives(true), looseObjects(false), looseCommon(false), looseFirst(false), ignoreAsserts(false), window(0), width(0),
                      height(0) {}
 };
 

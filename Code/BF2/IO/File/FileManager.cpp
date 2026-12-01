@@ -180,6 +180,42 @@ std::vector<IArchive*>* FileManager::findArchives(const std::string& dir)
     return found;
 }
 
+#if defined(BF2_IMAGE_EDITOR) && BF2_IMAGE_EDITOR
+namespace
+{
+std::string s_looseFirstMount;      // keyed as mountArchive keys a mount point; empty = retail order
+}
+
+void FileManager::setLooseFirstMount(const std::string& mountPath)
+{
+    s_looseFirstMount = mountPath.empty() ? std::string() : getFixPath(getLowerCase(mountPath), '/');
+}
+
+// Whether a read of path falls under the loose-first mount point.
+bool FileManager::isLooseFirst(const std::string& path)
+{
+    if (s_looseFirstMount.empty() || m_fileResolveMode == 1)
+        return false;
+    const std::string name = stripModPath(path);
+    return compareIgnoreCase(name.c_str(), s_looseFirstMount.c_str(), static_cast<int>(s_looseFirstMount.size())) == 0;
+}
+
+// The loose file along the search paths, resolved as fileExistsEx's loose pass does; empty when none.
+std::string FileManager::findLooseFirst(const std::string& name)
+{
+    for (std::list<std::string>::const_iterator it = m_pathList.begin(); it != m_pathList.end(); ++it)
+    {
+        std::string full;
+        std::string p = name;
+        expandPath(p, *it, &full, m_fileSystem);
+        goUpInPath(full);
+        if (m_fileSystem->fileExists(full))
+            return full;
+    }
+    return std::string();
+}
+#endif
+
 // Starts with mounting disabled and no base filesystem, and installs an initial search path.
 // [UNRESOLVED] The original initial-path string.
 FileManager::FileManager()
@@ -257,6 +293,14 @@ std::string FileManager::fileExistsEx2(const std::string& name)
     loadStat->incExistsCounter();
     std::string stripped = path;
     goUpInPath(stripped);
+#if defined(BF2_IMAGE_EDITOR) && BF2_IMAGE_EDITOR
+    if (isLooseFirst(stripped))
+    {
+        const std::string loose = findLooseFirst(path);
+        if (!loose.empty())
+            return loose;
+    }
+#endif
     const std::string directory = getFixPath(extractFilePath(stripped, '/'), '/');
     std::vector<IArchive*>* archives = findArchives(directory);
     if (archives)
@@ -449,6 +493,20 @@ IStream* FileManager::open(const std::string& name, IFileSystem::FileMode mode,
 
     const std::string dir = getFixPath(extractFilePath(path, '/'), '/');
 
+#if defined(BF2_IMAGE_EDITOR) && BF2_IMAGE_EDITOR
+    if (isLooseFirst(path))
+    {
+        const std::string loose = findLooseFirst(name);
+        IStream* f = loose.empty() ? 0 : m_fileSystem->open(loose, IFileSystem::FILEMODE_READ, access, a6);
+        if (f)
+        {
+            loadStat->setCurrentFile(path);
+            loadStat->incLoadCounter(1);
+            return f;
+        }
+    }
+#endif
+
     // 1. archives covering that directory, in order.
     //    corrected: these are IArchive*, and IArchive derives from IFileSystem - so this is the
     //    same open() slot (+0x18) the real disk uses two loops below, not an archive-specific API.
@@ -513,6 +571,15 @@ std::string FileManager::fileExistsEx(const std::string& name, bool skipArchives
     goUpInPath(stripped);
     const std::string dir = getFixPath(extractFilePath(stripped, '/'), '/');
 
+#if defined(BF2_IMAGE_EDITOR) && BF2_IMAGE_EDITOR
+    if (!skipArchives && isLooseFirst(stripped))
+    {
+        const std::string loose = findLooseFirst(path);
+        if (!loose.empty())
+            return loose;
+    }
+#endif
+
     // 1. archives, unless explicitly skipped.
     //    corrected: IFileSystem::fileExists (+0x1C), the same slot the disk filesystem answers.
     if (!skipArchives)
@@ -566,6 +633,20 @@ bool FileManager::readFile(const std::string& name, void* buffer, unsigned int s
     goUpInPath(path);
 
     const std::string dir = getFixPath(extractFilePath(path, '/'), '/');
+
+#if defined(BF2_IMAGE_EDITOR) && BF2_IMAGE_EDITOR
+    if (isLooseFirst(path))
+    {
+        for (std::list<std::string>::const_iterator it = m_pathList.begin(); it != m_pathList.end(); ++it)
+        {
+            if (m_fileSystem->readFile(*it + path, buffer, size, bytesRead))
+            {
+                loadStat->incLoadCounter(1);
+                return true;
+            }
+        }
+    }
+#endif
 
     // 1. archives - IFileSystem::readFile (+0x2C)
     std::vector<IArchive*>* arcs = findArchives(dir);
@@ -831,6 +912,15 @@ bool FileManager::getFileInfo(const std::string& name, FileInfo& out)
     removeBf2ContentPart(dir);
 
     loadStat->setCurrentFile(name);
+
+#if defined(BF2_IMAGE_EDITOR) && BF2_IMAGE_EDITOR
+    if (isLooseFirst(stripped))
+    {
+        const std::string loose = findLooseFirst(name);
+        if (!loose.empty() && m_fileSystem->getFileInfo(loose, out))
+            return true;
+    }
+#endif
 
     // 1. archives - IFileSystem::getFileInfo (+0x38)
     std::vector<IArchive*>* arcs = findArchives(dir);

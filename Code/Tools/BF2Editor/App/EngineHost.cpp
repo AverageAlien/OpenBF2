@@ -368,6 +368,12 @@ bool EngineHost::boot(const EngineConfig& config)
             logLine(LogLevel::Info, "engine: %d lightmap sample archive%s (bf2editor/LightmapSamples*.zip) at Objects",
                     samples, samples == 1 ? "" : "s");
         io::fileManager->permitMountArchives(false);
+        if (config.looseFirst)
+        {
+            io::FileManager::setLooseFirstMount("Objects");
+            logLine(LogLevel::Info, "engine: a file the mod holds loose under Objects is read before the archives "
+                                    "(+looseFirst 0 turns this off)");
+        }
     }
     else
     {

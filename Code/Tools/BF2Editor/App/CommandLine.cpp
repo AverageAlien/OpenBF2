@@ -20,6 +20,7 @@ EditorOptions::EditorOptions()
     , useArchives(-1)
     , looseObjects(-1)
     , looseCommon(-1)
+    , looseFirst(-1)
     , editableTerrain(-1)
     , hud(-1)
     , skipContentCheck(-1)
@@ -69,6 +70,7 @@ enum SwitchId
     SwLayerSize,
     SwLooseObjects,
     SwLooseCommon,
+    SwLooseFirst,
     SwEditableTerrain,
     SwHud
 };
@@ -124,6 +126,7 @@ const SwitchSpec kSwitches[] = {
     { "layerSize",              SwLayerSize,        0,              "16 32 64 128" },
     { "looseObjects",           SwLooseObjects,     0,              0 },
     { "looseCommon",            SwLooseCommon,      0,              0 },
+    { "looseFirst",             SwLooseFirst,       0,              0 },
     { "editableTerrain",        SwEditableTerrain,  0,              0 },
     { "hud",                    SwHud,              0,              0 },
 };
@@ -334,6 +337,9 @@ EditorOptions parseCommandLine(const std::string& commandLine)
         case SwLooseCommon:
             readFlag(sw, value, options.looseCommon, options);
             break;
+        case SwLooseFirst:
+            readFlag(sw, value, options.looseFirst, options);
+            break;
         case SwEditableTerrain:
             readFlag(sw, value, options.editableTerrain, options);
             break;
@@ -479,6 +485,8 @@ std::string usageText()
         "                                      read from (and saved to) the mod's loose Objects folder\n"
         "  (editor) +looseCommon 0|1           1: ... nor those at Common, so the material files are read from (and\n"
         "                                      saved to) the mod's loose Common folder (EditorMaterial.extract)\n"
+        "  (editor) +looseFirst 0|1            1 (the default): a file the mod holds loose under Objects is read before\n"
+        "                                      the archives, which stay mounted, so one extracted template is editable\n"
         "  (editor) +editableTerrain 0|1       1 (the default): once the level is open, its terrain becomes the renderer's\n"
         "                                      TerrainEditable (Terrain.con's editor branch), so height edits show;\n"
         "                                      0 keeps the compiled terrain\n"

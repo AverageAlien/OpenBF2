@@ -72,7 +72,8 @@ size_t TemplateDocuments::open(const std::string& path)
     TemplateDocument document;
     document.path = path;
     // Archives first, as the engine resolves every read (FileManager::fileExistsEx); the loose copy
-    // alone when the archives are skipped. An archive that holds the file shadows any loose copy.
+    // alone when the archives are skipped. An archive that holds the file shadows any loose copy, except
+    // under Objects with +looseFirst, where the loose copy comes first.
     const std::string resolved = io::fileManager->fileExistsEx(path, false);
     const std::string loose = io::fileManager->fileExistsEx(path, true);
     document.exists = !resolved.empty();
@@ -148,8 +149,9 @@ int TemplateDocuments::editTarget(const std::string& templateName, const std::st
     if (document.archived)
     {
         error = document.path + " is read from a mounted archive, so an edit could not be saved (the archive shadows "
-                "any loose copy): extract the object archives (EditorObjects.extract) and start the editor with "
-                "+looseObjects 1 to edit templates";
+                "any loose copy unless +looseFirst is on): copy the file into the mod's loose Objects folder and reopen "
+                "the level, or extract the object archives (EditorObjects.extract) and start the editor with "
+                "+looseObjects 1";
         return -1;
     }
     return static_cast<int>(target);

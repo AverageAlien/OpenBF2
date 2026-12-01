@@ -312,6 +312,7 @@ bool EditorApp::bootEngine()
     config.useArchives = m_options.useArchives != 0;               // on unless +useArchives 0
     config.looseObjects = m_options.looseObjects == 1;              // +looseObjects 1
     config.looseCommon = m_options.looseCommon == 1;                // +looseCommon 1
+    config.looseFirst = m_options.looseFirst != 0;                  // on unless +looseFirst 0
     config.hud = m_options.hud != 0;                                // on unless +hud 0
     // +enableAsserts decides; without it, batch runs ignore asserts (as retail's *AndClose did) and
     // interactive runs keep the game's default, where an Assert is fatal.
